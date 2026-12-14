@@ -1,0 +1,48 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- D:\turshilt\lab13\starter\venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: D:\turshilt\lab14\lab14-ai-qa
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collecting ... collected 36 items
+
+tests_ai/test_validators.py::test_is_valid_email[valid-email] PASSED     [  2%]
+tests_ai/test_validators.py::test_is_valid_email[subdomain-is-allowed] PASSED [  5%]
+tests_ai/test_validators.py::test_is_valid_email[missing-at-sign] PASSED [  8%]
+tests_ai/test_validators.py::test_is_valid_email[two-at-signs] PASSED    [ 11%]
+tests_ai/test_validators.py::test_is_valid_email[dot-only-in-local-part] PASSED [ 13%]
+tests_ai/test_validators.py::test_is_valid_email[empty-local-part] PASSED [ 16%]
+tests_ai/test_validators.py::test_is_valid_email[blocked-domain] PASSED  [ 19%]
+tests_ai/test_validators.py::test_email_with_leading_domain_dot_meets_literal_specification PASSED [ 22%]
+tests_ai/test_validators.py::test_blocked_domain_comparison_ignores_case PASSED [ 25%]
+tests_ai/test_validators.py::test_password_strength[empty] PASSED        [ 27%]
+tests_ai/test_validators.py::test_password_strength[seven-with-letter-and-digit] PASSED [ 30%]
+tests_ai/test_validators.py::test_password_strength[eight-with-letter-and-digit] PASSED [ 33%]
+tests_ai/test_validators.py::test_password_strength[nine-with-letter-digit-and-symbol] PASSED [ 36%]
+tests_ai/test_validators.py::test_password_strength[eight-letters] PASSED [ 38%]
+tests_ai/test_validators.py::test_password_strength[eight-digits] PASSED [ 41%]
+tests_ai/test_validators.py::test_password_strength[eight-symbols] PASSED [ 44%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 47%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 50%]
+test_check_staff.py::test_u2_reports_later_id_collision_only PASSED      [ 52%]
+test_check_staff.py::test_completeness_finds_missing_required_and_optional_placeholder PASSED [ 55%]
+test_check_staff.py::test_completeness_accepts_blank_optional_fields PASSED [ 58%]
+test_check_staff.py::test_validity_flags_each_pattern[changes0-V1] PASSED [ 61%]
+test_check_staff.py::test_validity_flags_each_pattern[changes1-V2] PASSED [ 63%]
+test_check_staff.py::test_validity_flags_each_pattern[changes2-V3] PASSED [ 66%]
+test_check_staff.py::test_validity_flags_each_pattern[changes3-V4] PASSED [ 69%]
+test_check_staff.py::test_validity_flags_each_pattern[changes4-V5] PASSED [ 72%]
+test_check_staff.py::test_validity_flags_each_pattern[changes5-V6] PASSED [ 75%]
+test_check_staff.py::test_validity_flags_each_pattern[changes6-V7] PASSED [ 77%]
+test_check_staff.py::test_validity_accepts_boundary_date_and_cyrillic_room PASSED [ 80%]
+test_check_staff.py::test_consistency_detects_lookalike_latin_letters_and_category_variants PASSED [ 83%]
+test_check_staff.py::test_consistency_accepts_cyrillic_hyphen_and_canonical_categories PASSED [ 86%]
+test_check_staff.py::test_accuracy_finds_unknown_unit_and_mismatched_reference_name PASSED [ 88%]
+test_check_staff.py::test_accuracy_accepts_exact_reference_name PASSED   [ 91%]
+test_check_staff.py::test_timeliness_flags_only_valid_dates_before_cutoff PASSED [ 94%]
+test_check_staff.py::test_timeliness_accepts_exact_cutoff PASSED         [ 97%]
+test_check_staff.py::test_k_anonymity_returns_row_numbers_of_singleton_tuples PASSED [100%]
+
+============================= 36 passed in 1.29s ==============================
