@@ -1,0 +1,20 @@
+name,email,age,country,role
+Demo User 01,synthetic01@example.test,21,MN,student
+Demo User 02,synthetic01@example.test,34,MN,editor
+Demo User 03,synthetic03.example.test,28,KR,member
+Demo User 04,synthetic04@example.test,120,JP,viewer
+Demo User 05,synthetic05@example.test,53,,member
+Demo User 06,synthetic06@example.test,young,CA,editor
+Demo User 07,synthetic07@example.test,24,AU,student
+Demo User 08,synthetic08@example.test,39,MN,viewer
+Demo User 09,synthetic09@example.test,66,FI,member
+Demo User 10,synthetic10@example.test,22,SG,student
+Demo User 11,synthetic11@example.test,57,IE,editor
+Demo User 12,synthetic12@example.test,45,JP,viewer
+Demo User 13,synthetic13@example.test,37,KZ,member
+Demo User 14,synthetic14@example.test,29,GB,editor
+Demo User 15,synthetic15@example.test,49,DE,viewer
+Demo User 16,synthetic16@example.test,18,MN,student
+Demo User 17,synthetic17@example.test,33,SE,member
+Demo User 18,synthetic18@example.test,59,NZ,viewer
+Demo User 19,synthetic19@example.test,26,FR,editor
