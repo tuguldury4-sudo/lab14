@@ -1,0 +1,25 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- D:\turshilt\lab13\starter\venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: D:\turshilt\lab14\lab14-ai-qa
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collecting ... collected 14 items
+
+tests_ai_code_only/test_validators.py::test_is_valid_email[ordinary-email] PASSED [  7%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[missing-at-sign] PASSED [ 14%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[blocked-domain] PASSED [ 21%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[empty-local-part] PASSED [ 28%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[two-at-signs] PASSED [ 35%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[domain-without-dot] PASSED [ 42%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[uppercase-blocked-domain] PASSED [ 50%]
+tests_ai_code_only/test_validators.py::test_password_strength[empty] PASSED [ 57%]
+tests_ai_code_only/test_validators.py::test_password_strength[seven-with-letter-and-digit] PASSED [ 64%]
+tests_ai_code_only/test_validators.py::test_password_strength[eight-with-letter-and-digit] PASSED [ 71%]
+tests_ai_code_only/test_validators.py::test_password_strength[above-eight-with-letter-and-digit] PASSED [ 78%]
+tests_ai_code_only/test_validators.py::test_password_strength[letters-without-digit] PASSED [ 85%]
+tests_ai_code_only/test_validators.py::test_password_strength[digits-without-letter] PASSED [ 92%]
+tests_ai_code_only/test_validators.py::test_password_strength[symbols-only] PASSED [100%]
+
+============================= 14 passed in 0.29s ==============================

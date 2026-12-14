@@ -1,0 +1,108 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- D:\turshilt\lab13\starter\venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: D:\turshilt\lab14\lab14-ai-qa
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.14.10, cov-7.1.0
+collecting ... collected 16 items
+
+tests_ai/test_validators.py::test_is_valid_email[valid-email] PASSED     [  6%]
+tests_ai/test_validators.py::test_is_valid_email[subdomain-is-allowed] PASSED [ 12%]
+tests_ai/test_validators.py::test_is_valid_email[missing-at-sign] PASSED [ 18%]
+tests_ai/test_validators.py::test_is_valid_email[two-at-signs] FAILED    [ 25%]
+tests_ai/test_validators.py::test_is_valid_email[dot-only-in-local-part] FAILED [ 31%]
+tests_ai/test_validators.py::test_is_valid_email[empty-local-part] FAILED [ 37%]
+tests_ai/test_validators.py::test_is_valid_email[blocked-domain] PASSED  [ 43%]
+tests_ai/test_validators.py::test_email_with_leading_domain_dot_meets_literal_specification PASSED [ 50%]
+tests_ai/test_validators.py::test_blocked_domain_comparison_ignores_case FAILED [ 56%]
+tests_ai/test_validators.py::test_password_strength[empty] PASSED        [ 62%]
+tests_ai/test_validators.py::test_password_strength[seven-with-letter-and-digit] PASSED [ 68%]
+tests_ai/test_validators.py::test_password_strength[eight-with-letter-and-digit] PASSED [ 75%]
+tests_ai/test_validators.py::test_password_strength[nine-with-letter-digit-and-symbol] PASSED [ 81%]
+tests_ai/test_validators.py::test_password_strength[eight-letters] PASSED [ 87%]
+tests_ai/test_validators.py::test_password_strength[eight-digits] PASSED [ 93%]
+tests_ai/test_validators.py::test_password_strength[eight-symbols] PASSED [100%]
+
+================================== FAILURES ===================================
+______________________ test_is_valid_email[two-at-signs] ______________________
+
+email = 'a@@b.co', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            pytest.param("a@b.co", True, id="valid-email"),
+            pytest.param("a@sub.test.com", True, id="subdomain-is-allowed"),
+            pytest.param("ab.co", False, id="missing-at-sign"),
+            pytest.param("a@@b.co", False, id="two-at-signs"),
+            pytest.param("a.b@localhost", False, id="dot-only-in-local-part"),
+            pytest.param("@b.co", False, id="empty-local-part"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@@b.co')
+
+tests_ai\test_validators.py:19: AssertionError
+_________________ test_is_valid_email[dot-only-in-local-part] _________________
+
+email = 'a.b@localhost', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            pytest.param("a@b.co", True, id="valid-email"),
+            pytest.param("a@sub.test.com", True, id="subdomain-is-allowed"),
+            pytest.param("ab.co", False, id="missing-at-sign"),
+            pytest.param("a@@b.co", False, id="two-at-signs"),
+            pytest.param("a.b@localhost", False, id="dot-only-in-local-part"),
+            pytest.param("@b.co", False, id="empty-local-part"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a.b@localhost')
+
+tests_ai\test_validators.py:19: AssertionError
+____________________ test_is_valid_email[empty-local-part] ____________________
+
+email = '@b.co', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            pytest.param("a@b.co", True, id="valid-email"),
+            pytest.param("a@sub.test.com", True, id="subdomain-is-allowed"),
+            pytest.param("ab.co", False, id="missing-at-sign"),
+            pytest.param("a@@b.co", False, id="two-at-signs"),
+            pytest.param("a.b@localhost", False, id="dot-only-in-local-part"),
+            pytest.param("@b.co", False, id="empty-local-part"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@b.co')
+
+tests_ai\test_validators.py:19: AssertionError
+_________________ test_blocked_domain_comparison_ignores_case _________________
+
+    def test_blocked_domain_comparison_ignores_case():
+        # Interpret the blocked domain as a DNS name, which is case-insensitive.
+>       assert is_valid_email("a@TeSt.CoM") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@TeSt.CoM')
+
+tests_ai\test_validators.py:29: AssertionError
+=========================== short test summary info ===========================
+FAILED tests_ai/test_validators.py::test_is_valid_email[two-at-signs] - Asser...
+FAILED tests_ai/test_validators.py::test_is_valid_email[dot-only-in-local-part]
+FAILED tests_ai/test_validators.py::test_is_valid_email[empty-local-part] - A...
+FAILED tests_ai/test_validators.py::test_blocked_domain_comparison_ignores_case
+======================== 4 failed, 12 passed in 0.49s =========================
